@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skyhold — a floating sky garden game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="crops.js"></script>
+<script src="beds.js"></script>
+<script src="weather.js"></script>
+<script src="critters.js"></script>
+<script src="market.js"></script>
+<script src="upgrades.js"></script>
+<script src="audio.js"></script>
+<script src="render.js"></script>
+<script src="main.js"></script>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="title-block">
+      <h1>☁️ Skyhold</h1>
+      <div id="subtitle">A floating sky garden · goal 400 coins by Day 112</div>
+    </div>
+    <div id="day-block">
+      <div id="day-line">Day <b id="day-num">1</b> / 112 · <span id="season-name">Spring</span> <span id="season-icon">🌸</span></div>
+      <div id="calendar" title="Season calendar — 28 days a season"></div>
+      <div id="forecast-line" title="3-day forecast — plan watering around rain and storms"></div>
+    </div>
+    <div id="purse-block">
+      <div id="coins-line">🪙 <b id="coins">60</b> coins</div>
+      <div id="goal-bar"><div id="goal-fill"></div><span id="goal-text">60 / 400</span></div>
+      <div id="festival-line">🎪 Next Sky Festival: Day <b id="festival-day">28</b></div>
+    </div>
+  </header>
+
+  <div id="middle">
+    <aside id="left-panel">
+      <section id="toolbox">
+        <h2>🪣 Tools — watering can in hand</h2>
+        <div id="can-box">
+          <div id="can-icon">🚰</div>
+          <div>
+            <div id="can-name">Copper Can</div>
+            <div id="can-gauge"><div id="can-fill"></div></div>
+            <div id="can-text">Water in can: 6 / 6 — click a bed to water it</div>
+          </div>
+        </div>
+        <div id="tool-row">
+          <button class="tool-btn" data-tool="can">🚰 Can <span class="key">1</span></button>
+          <button class="tool-btn" data-tool="seed">🌱 Seeds <span class="key">2</span></button>
+          <button class="tool-btn" data-tool="basket">🧺 Basket <span class="key">3</span></button>
+          <button class="tool-btn" data-tool="shovel">🥄 Shovel <span class="key">4</span></button>
+          <button class="tool-btn" data-tool="fertilizer">🌿 Feed <span class="key">5</span></button>
+        </div>
+        <div id="tool-hint">Tool: <b id="tool-name">Watering Can</b> — click a bed to use it.</div>
+      </section>
+
+      <section id="seed-pouch">
+        <h2>🌱 Seed Pouch <span id="pouch-count"></span></h2>
+        <div id="seed-list"></div>
+        <div class="note">Each crop loves one season and grows 1.5× in it. Slow crops pay the most.</div>
+      </section>
+
+      <section id="basket-box">
+        <h2>🧺 Harvest Basket</h2>
+        <div id="basket-list"></div>
+        <button id="sell-btn">Sell basket — <span id="basket-value">0</span> coins <span class="key">S</span></button>
+      </section>
+    </aside>
+
+    <main id="garden-wrap">
+      <div id="sky-strip">
+        <div id="weather-now">☀️ Sunny</div>
+        <div id="sky-text"><b>The Cloud Cistern</b> drips <b>+3 💧 a day</b> into your can. Rain soaks the open beds; storms bruise them.</div>
+        <div id="critter-strip" title="Bees pollinate blooming beds · ladybugs eat aphids">🐝🐝 🐞🐞</div>
+      </div>
+      <div id="beds-label">🌤️ Open Sky Beds <span id="outdoor-note">— rain soaks these, storms bruise them</span></div>
+      <div id="beds"></div>
+      <div id="beds-label">🏠 Greenhouse Beds <span id="outdoor-note">— safe from aphids &amp; storms, dry out slowly</span></div>
+      <div id="greenhouse-beds"></div>
+      <div id="garden-foot">
+        <button id="end-day-btn">🌙 End Day <span class="key">Space</span></button>
+        <div id="log">Welcome to Skyhold! Plant seeds, keep the soil wet, harvest ripe crops.</div>
+      </div>
+    </main>
+
+    <aside id="right-panel">
+      <section id="market-box">
+        <h2>🧺 Sky Market <span id="market-day-badge"></span></h2>
+        <div id="market-countdown"></div>
+        <div id="order-list"></div>
+      </section>
+
+      <section id="kitchen-box">
+        <h2>🍓 Preserving Kitchen</h2>
+        <div id="recipe-list"></div>
+        <div id="preserve-line">Preserves: <b id="preserve-count">0 jars</b></div>
+      </section>
+
+      <section id="upgrade-box">
+        <h2>⚙️ Upgrades &amp; Compost</h2>
+        <div id="upgrade-list"></div>
+        <div id="compost-line">🌿 Fertilizer: <b id="fertilizer-count">2</b> — feed a bed with tool 5 for +30% growth</div>
+      </section>
+
+      <section id="season-box">
+        <h2>📅 Seasons</h2>
+        <div id="season-list"></div>
+        <div class="note">Spring 🌸 · Summer ☀️ · Autumn 🍂 · Winter ❄️ — 28 days each. Frostlavender loves Winter.</div>
+      </section>
+
+      <section id="help-box">
+        <h2>❓ How to play</h2>
+        <ol>
+          <li>Pick a seed, click an empty bed to plant it. Water with the can.</li>
+          <li>Bees pollinate blooming beds; ladybugs eat aphids. Feed beds with compost.</li>
+          <li>Harvest ripe crops, fill market orders, cook preserves in the kitchen.</li>
+          <li>Sky Festival every 28th day pays DOUBLE order bonuses. Reach <b>400 coins by Day 112</b>.</li>
+        </ol>
+        <div class="note">Keys: 1 can · 2 seeds · 3 basket · 4 shovel · 5 feed · Space end day · S sell · R restart</div>
+      </section>
+    </aside>
+  </div>
+  <footer id="bottombar">Skyhold — an original floating-garden game. No network, no ads, just soil, sky and sun.</footer>
+</div>
+</body>
+</html>
